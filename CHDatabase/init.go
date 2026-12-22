@@ -36,12 +36,12 @@ func Start(ctx context.Context) (err error) {
 	}
 
 	if masterDb, err = connectDB(ctx, config.ClickHouse.Master); err != nil {
-		log.Logger().Error(ctx, "fail to connect master clickhouse database", "error", err, "config", config)
+		log.Logger().Error(ctx, "fail to connect master clickhouse database", "error", err, "hosts", config.ClickHouse.Master.Hosts, "database", config.ClickHouse.Master.Auth.Database)
 		return
 	}
 
 	if slaveDb, err = connectDB(ctx, config.ClickHouse.Slave); err != nil {
-		log.Logger().Error(ctx, "fail to connect slave clickhouse database", "error", err, "config", config)
+		log.Logger().Error(ctx, "fail to connect slave clickhouse database", "error", err, "hosts", config.ClickHouse.Slave.Hosts, "database", config.ClickHouse.Slave.Auth.Database)
 		return
 	}
 
@@ -57,7 +57,7 @@ func Start(ctx context.Context) (err error) {
 	}
 
 	if clickConn, err = connect(ctx, config.ClickHouse.Master); err != nil {
-		log.Logger().Error(ctx, "fail to connect slave clickhouse database", "error", err, "config", config)
+		log.Logger().Error(ctx, "fail to connect slave clickhouse database", "error", err, "hosts", config.ClickHouse.Master.Hosts, "database", config.ClickHouse.Master.Auth.Database)
 		return
 	}
 
